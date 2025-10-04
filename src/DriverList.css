@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&display=swap');
+
+:root{
+  --brand:#ed3338;
+  --bg:#fffef3;
+  --text:#111;
+  --muted:#666;
+  --card:#ffffff;
+  --shadow:0 6px 18px rgba(0,0,0,.08);
+  --radius:16px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:'Kanit',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  margin:0;
+  color:var(--text);
+  background: var(--bg);
+  /* ลายพื้นหลังอ่อน ๆ */
+  background-image:
+    radial-gradient(rgba(0,0,0,0.03) 1px, transparent 1px),
+    radial-gradient(rgba(0,0,0,0.02) 1px, transparent 1px);
+  background-size: 16px 16px, 32px 32px;
+  background-position: 0 0, 8px 8px;
+}
+
+/* ---------- Page Container ---------- */
+.driver-list-container{
+  max-width:1100px;
+  margin: 28px auto 60px;
+  padding: 0 18px;
+  text-align:center;
+}
+
+/* ---------- Title / Header ---------- */
+.driver-list-title{
+  margin:0 0 22px;
+  font-size: clamp(24px, 3.5vw, 36px);
+  letter-spacing:.5px;
+  color:var(--brand);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 14px;
+  border:2px solid var(--brand);
+  border-radius: 999px;
+  background:#ffffffcc;
+  backdrop-filter:saturate(120%) blur(2px);
+}
+
+/* ---------- Grid ---------- */
+.driver-cards{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap:18px;
+}
+
+/* ---------- Card ---------- */
+.driver-card{
+  background:var(--card);
+  border:2px solid var(--brand);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  text-align:left;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.driver-card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 10px 26px rgba(0,0,0,.12);
+}
+
+/* รูปการ์ด: คุมอัตราส่วน + ไม่ยืด */
+.driver-photo{
+  width:100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  display:block;
+}
+
+/* เนื้อหาในการ์ด */
+.driver-card h2{
+  font-size:1.15rem;
+  margin:14px 14px 6px;
+  line-height:1.25;
+  color:var(--text);
+}
+.driver-card p{
+  margin:0 14px 14px;
+  color:var(--muted);
+}
+
+/* ปุ่ม ดูรายละเอียด */
+.detail-button{
+  margin: 0 14px 16px;
+  text-decoration:none;
+  display:inline-block;
+  text-align:center;
+  padding:10px 14px;
+  border-radius: 10px;
+  font-weight:600;
+  background:var(--brand);
+  color:#fff;
+  box-shadow: 0 4px 10px rgba(237,51,56,.25);
+  transition: filter .15s ease, transform .15s ease;
+}
+.detail-button:active{ transform: translateY(1px); }
+.detail-button:hover{ filter:brightness(.95); }
+
+/* ---------- Responsive tweak ---------- */
+@media (max-width:520px){
+  .driver-list-container{ padding:0 12px; }
+  .driver-list-title{ font-size:22px; }
+}
